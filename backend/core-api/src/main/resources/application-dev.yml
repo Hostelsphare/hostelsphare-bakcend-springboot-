@@ -1,0 +1,5 @@
+# Development: use ddl-auto=update if DB is empty and no Flyway
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update

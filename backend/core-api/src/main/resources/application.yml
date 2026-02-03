@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: hostelsphere-core-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/hostelsphere}
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        default_schema: public
+        format_sql: true
+    open-in-view: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8081}
+
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-for-signing-must-be-long-enough-for-hs256}
+  access-ttl: ${JWT_ACCESS_TTL:3600}
+  refresh-ttl: ${JWT_REFRESH_TTL:86400}
+  issuer: hostelsphere
+
+ai:
+  face-service-url: ${AI_FACE_SERVICE_URL:http://localhost:8001}
+  geo-service-url: ${AI_GEO_SERVICE_URL:http://localhost:8002}
+  chatbot-service-url: ${AI_CHATBOT_SERVICE_URL:http://localhost:8003}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.hostelsphere: DEBUG
+    org.springframework.security: INFO

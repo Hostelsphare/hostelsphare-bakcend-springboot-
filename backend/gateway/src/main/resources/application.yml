@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hostelsphere-gateway
+  cloud:
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: core-api
+          uri: ${CORE_API_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/**
+          filters:
+            - name: JwtAuth
+              args:
+                enabled: true
+        - id: core-api-auth
+          uri: ${CORE_API_URI:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - name: JwtAuth
+              args:
+                enabled: false
+        - id: actuator-core
+          uri: ${CORE_API_URI:http://localhost:8081}
+          predicates:
+            - Path=/actuator/core/**
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin
+
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-for-signing-must-be-long-enough}
+  issuer: hostelsphere
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.hostelsphere: DEBUG
